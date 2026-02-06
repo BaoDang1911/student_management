@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý sinh viên</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    input {
+      margin: 5px;
+      padding: 5px;
+    }
+    button {
+      padding: 6px 12px;
+      margin-top: 10px;
+    }
+    table {
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Nhập thông tin sinh viên</h2>
+
+  <input id="maSV" placeholder="Mã SV">
+  <input id="hoTen" placeholder="Họ và tên">
+  <input id="ngaySinh" type="date">
+  <input id="lop" placeholder="Lớp">
+  <input id="gpa" type="number" step="0.01" placeholder="GPA">
+  <br>
+  <button onclick="addStudent()">Thêm sinh viên</button>
+  <button onclick="updateStudent()">Cập nhật sinh viên</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Mã SV</th>
+        <th>Họ tên</th>
+        <th>Ngày sinh</th>
+        <th>Lớp</th>
+        <th>GPA</th>
+        <th>Chọn</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+
+  <script>
+    class SinhVien {
+      constructor(maSV, hoTen, ngaySinh, lop, gpa) {
+        this.maSV = maSV
+        this.hoTen = hoTen
+        this.ngaySinh = ngaySinh
+        this.lop = lop
+        this.gpa = gpa
+      }
+
+      update(hoTen, ngaySinh, lop, gpa) {
+        this.hoTen = hoTen
+        this.ngaySinh = ngaySinh
+        this.lop = lop
+        this.gpa = gpa
+      }
+    }
+
+    let students = []
+    let selectedIndex = -1
+
+    function addStudent() {
+      const maSV = maSVInput().value
+      const hoTen = hoTenInput().value
+      const ngaySinh = ngaySinhInput().value
+      const lop = lopInput().value
+      const gpa = gpaInput().value
+
+      if (!maSV || !hoTen) {
+        alert("Vui lòng nhập đầy đủ thông tin")
+        return
+      }
+
+      students.push(new SinhVien(maSV, hoTen, ngaySinh, lop, gpa))
+      render()
+      clearForm()
+    }
+
+    function selectStudent(index) {
+      selectedIndex = index
+      const sv = students[index]
+
+      maSVInput().value = sv.maSV
+      hoTenInput().value = sv.hoTen
+      ngaySinhInput().value = sv.ngaySinh
+      lopInput().value = sv.lop
+      gpaInput().value = sv.gpa
+    }
+
+    function updateStudent() {
+      if (selectedIndex === -1) {
+        alert("Chọn sinh viên cần cập nhật")
+        return
+      }
+
+      students[selectedIndex].update(
+        hoTenInput().value,
+        ngaySinhInput().value,
+        lopInput().value,
+        gpaInput().value
+      )
+
+      render()
+      clearForm()
+      selectedIndex = -1
+    }
+
+    function render() {
+      const tbody = document.getElementById("studentTable")
+      tbody.innerHTML = ""
+
+      students.forEach((sv, index) => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${sv.maSV}</td>
+            <td>${sv.hoTen}</td>
+            <td>${sv.ngaySinh}</td>
+            <td>${sv.lop}</td>
+            <td>${sv.gpa}</td>
+            <td><button onclick="selectStudent(${index})">Chọn</button></td>
+          </tr>
+        `
+      })
+    }
+
+    function clearForm() {
+      maSVInput().value = ""
+      hoTenInput().value = ""
+      ngaySinhInput().value = ""
+      lopInput().value = ""
+      gpaInput().value = ""
+    }
+
+    const maSVInput = () => document.getElementById("maSV")
+    const hoTenInput = () => document.getElementById("hoTen")
+    const ngaySinhInput = () => document.getElementById("ngaySinh")
+    const lopInput = () => document.getElementById("lop")
+    const gpaInput = () => document.getElementById("gpa")
+  </script>
+
+</body>
+</html>
