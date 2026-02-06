@@ -5,158 +5,250 @@
   <title>Quản lý sinh viên</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      margin: 30px;
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 30px;
     }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: block;
+    }
+
     input {
-      margin: 5px;
-      padding: 5px;
-    }
-    button {
-      padding: 6px 12px;
-      margin-top: 10px;
-    }
-    table {
-      margin-top: 20px;
-      border-collapse: collapse;
       width: 100%;
-    }
-    th, td {
-      border: 1px solid #ccc;
       padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .add-btn {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .update-btn {
+      background: #2196F3;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
       text-align: center;
     }
+
     th {
-      background: #f2f2f2;
+      background: #f0f2f5;
+    }
+
+    tr:hover {
+      background: #f9f9f9;
+    }
+
+    .select-btn {
+      background: #ff9800;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <h2>Nhập thông tin sinh viên</h2>
+<h1>Quản lý sinh viên</h1>
 
-  <input id="maSV" placeholder="Mã SV">
-  <input id="hoTen" placeholder="Họ và tên">
-  <input id="ngaySinh" type="date">
-  <input id="lop" placeholder="Lớp">
-  <input id="gpa" type="number" step="0.01" placeholder="GPA">
-  <br>
-  <button onclick="addStudent()">Thêm sinh viên</button>
-  <button onclick="updateStudent()">Cập nhật sinh viên</button>
+<div class="container">
 
-  <table>
-    <thead>
-      <tr>
-        <th>Mã SV</th>
-        <th>Họ tên</th>
-        <th>Ngày sinh</th>
-        <th>Lớp</th>
-        <th>GPA</th>
-        <th>Chọn</th>
-      </tr>
-    </thead>
-    <tbody id="studentTable"></tbody>
-  </table>
+  <div class="card">
+    <h3>Nhập thông tin sinh viên</h3>
+    <div class="form-grid">
+      <div>
+        <label>Mã sinh viên</label>
+        <input id="maSV">
+      </div>
+      <div>
+        <label>Họ và tên</label>
+        <input id="hoTen">
+      </div>
+      <div>
+        <label>Ngày sinh</label>
+        <input type="date" id="ngaySinh">
+      </div>
+      <div>
+        <label>Lớp</label>
+        <input id="lop">
+      </div>
+      <div>
+        <label>GPA</label>
+        <input type="number" step="0.01" id="gpa">
+      </div>
+    </div>
 
-  <script>
-    class SinhVien {
-      constructor(maSV, hoTen, ngaySinh, lop, gpa) {
-        this.maSV = maSV
-        this.hoTen = hoTen
-        this.ngaySinh = ngaySinh
-        this.lop = lop
-        this.gpa = gpa
-      }
+    <div class="buttons">
+      <button class="add-btn" onclick="addStudent()">Thêm</button>
+      <button class="update-btn" onclick="updateStudent()">Cập nhật</button>
+    </div>
+  </div>
 
-      update(hoTen, ngaySinh, lop, gpa) {
-        this.hoTen = hoTen
-        this.ngaySinh = ngaySinh
-        this.lop = lop
-        this.gpa = gpa
-      }
+  <div class="card">
+    <h3>Danh sách sinh viên</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Mã SV</th>
+          <th>Họ tên</th>
+          <th>Ngày sinh</th>
+          <th>Lớp</th>
+          <th>GPA</th>
+          <th>Chọn</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  class SinhVien {
+    constructor(maSV, hoTen, ngaySinh, lop, gpa) {
+      this.maSV = maSV
+      this.hoTen = hoTen
+      this.ngaySinh = ngaySinh
+      this.lop = lop
+      this.gpa = gpa
     }
 
-    let students = []
-    let selectedIndex = -1
-
-    function addStudent() {
-      const maSV = maSVInput().value
-      const hoTen = hoTenInput().value
-      const ngaySinh = ngaySinhInput().value
-      const lop = lopInput().value
-      const gpa = gpaInput().value
-
-      if (!maSV || !hoTen) {
-        alert("Vui lòng nhập đầy đủ thông tin")
-        return
-      }
-
-      students.push(new SinhVien(maSV, hoTen, ngaySinh, lop, gpa))
-      render()
-      clearForm()
+    update(hoTen, ngaySinh, lop, gpa) {
+      this.hoTen = hoTen
+      this.ngaySinh = ngaySinh
+      this.lop = lop
+      this.gpa = gpa
     }
+  }
 
-    function selectStudent(index) {
-      selectedIndex = index
-      const sv = students[index]
+  let students = []
+  let selectedIndex = -1
 
-      maSVInput().value = sv.maSV
-      hoTenInput().value = sv.hoTen
-      ngaySinhInput().value = sv.ngaySinh
-      lopInput().value = sv.lop
-      gpaInput().value = sv.gpa
-    }
+  function addStudent() {
+    const sv = new SinhVien(
+      maSV.value,
+      hoTen.value,
+      ngaySinh.value,
+      lop.value,
+      gpa.value
+    )
 
-    function updateStudent() {
-      if (selectedIndex === -1) {
-        alert("Chọn sinh viên cần cập nhật")
-        return
-      }
+    students.push(sv)
+    render()
+    clearForm()
+  }
 
-      students[selectedIndex].update(
-        hoTenInput().value,
-        ngaySinhInput().value,
-        lopInput().value,
-        gpaInput().value
-      )
+  function selectStudent(index) {
+    selectedIndex = index
+    const sv = students[index]
 
-      render()
-      clearForm()
-      selectedIndex = -1
-    }
+    maSV.value = sv.maSV
+    hoTen.value = sv.hoTen
+    ngaySinh.value = sv.ngaySinh
+    lop.value = sv.lop
+    gpa.value = sv.gpa
+  }
 
-    function render() {
-      const tbody = document.getElementById("studentTable")
-      tbody.innerHTML = ""
+  function updateStudent() {
+    if (selectedIndex === -1) return
 
-      students.forEach((sv, index) => {
-        tbody.innerHTML += `
-          <tr>
-            <td>${sv.maSV}</td>
-            <td>${sv.hoTen}</td>
-            <td>${sv.ngaySinh}</td>
-            <td>${sv.lop}</td>
-            <td>${sv.gpa}</td>
-            <td><button onclick="selectStudent(${index})">Chọn</button></td>
-          </tr>
-        `
-      })
-    }
+    students[selectedIndex].update(
+      hoTen.value,
+      ngaySinh.value,
+      lop.value,
+      gpa.value
+    )
 
-    function clearForm() {
-      maSVInput().value = ""
-      hoTenInput().value = ""
-      ngaySinhInput().value = ""
-      lopInput().value = ""
-      gpaInput().value = ""
-    }
+    render()
+    clearForm()
+    selectedIndex = -1
+  }
 
-    const maSVInput = () => document.getElementById("maSV")
-    const hoTenInput = () => document.getElementById("hoTen")
-    const ngaySinhInput = () => document.getElementById("ngaySinh")
-    const lopInput = () => document.getElementById("lop")
-    const gpaInput = () => document.getElementById("gpa")
-  </script>
+  function render() {
+    studentTable.innerHTML = ""
+    students.forEach((sv, i) => {
+      studentTable.innerHTML += `
+        <tr>
+          <td>${sv.maSV}</td>
+          <td>${sv.hoTen}</td>
+          <td>${sv.ngaySinh}</td>
+          <td>${sv.lop}</td>
+          <td>${sv.gpa}</td>
+          <td><button class="select-btn" onclick="selectStudent(${i})">Chọn</button></td>
+        </tr>
+      `
+    })
+  }
+
+  function clearForm() {
+    maSV.value = ""
+    hoTen.value = ""
+    ngaySinh.value = ""
+    lop.value = ""
+    gpa.value = ""
+  }
+</script>
 
 </body>
 </html>
